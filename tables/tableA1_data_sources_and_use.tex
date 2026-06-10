@@ -1,0 +1,33 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{p{0.22\textwidth}p{0.29\textwidth}p{0.41\textwidth}}
+\caption{Data sources and their roles in the MESSAGEix-DRO workflow.}\label{tab:data_sources_use}\\
+\toprule
+Data item & Data source & Use and role in this study \\
+\midrule
+\endfirsthead
+\toprule
+Data item & Data source & Use and role in this study \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\multicolumn{3}{p{0.94\textwidth}}{\footnotesize Note: Observed data sources are used for calibration and historical consistency checks, while technology databases and scenario assumptions are used as modelling inputs. Model-generated outputs are not treated as external observations.}\\
+\endlastfoot
+Historical power-sector generation and energy-balance data & China Energy Statistical Yearbook and National Bureau of Statistics of China records \cite{NBS_China_Energy_Statistical_Yearbook_2024} & Used to construct the historical validation background and to check that the simplified national power-sector model remains consistent with China's observed power-system structure. \\
+2024 installed capacity and power-industry structure & National Energy Administration 2024 power-industry statistics and China Electricity Council annual power-industry report \cite{NEA_2024_power_statistics,CEC_2025_power_report} & Used to update the 2024 model base year and to calibrate observed capacity for coal, gas, hydro, nuclear, wind, and solar technologies. \\
+Technology-level start-capacity lower bounds & Processed calibration table derived from NEA and CEC capacity information \cite{NEA_2024_power_statistics,CEC_2025_power_report} & Used as MESSAGEix existing-capacity lower bounds and reported in the supplementary calibration check to compare observed 2024 capacity with the active model start-capacity constraints. \\
+Electricity-consumption growth and demand outlook & NEA 2024 electricity-consumption statistics, CEC near-term demand outlook, and IEA Electricity 2025 demand outlook \cite{NEA_2024_power_statistics,CEC_2025_power_report,IEA_Electricity_2025} & Used to construct the central electricity-demand pathway and the bounded demand-growth uncertainty envelope for sample-wise simulations. \\
+Solar PV and wind cost trajectories & NREL 2024 Electricity Annual Technology Baseline and IRENA renewable power generation cost data \cite{NREL_ATB_2024,IRENA_RPGC_2024} & Used to define central renewable-cost assumptions and lower/upper renewable-cost envelopes for solar and wind cost shocks. \\
+Conventional generation cost and performance assumptions & NREL Annual Technology Baseline and technology-parameter cross-checks \cite{NREL_ATB_2024} & Used to support the MESSAGEix technology-cost and performance database for conventional generation technologies under a consistent modelling boundary. \\
+Coal and gas emission factors & Calibrated MESSAGEix technology-parameter database, with fossil-generation emissions represented through technology-specific emission factors & Used in the emissions-accounting equation to compute CO$_2$ indicators from coal and gas generation activity. \\
+Carbon-price pathways & Stylized LowCP, MediumCP, and HighCP policy-intensity assumptions informed by the China carbon-market and power-sector carbon-pricing literature \cite{Zhang2023_OutputBasedETS,Lu2026_ChinaETSPower,Morris2019_ChinaETS_CCS} & Used as fossil-generation cost adders to test whether the ranking of robust cost-risk outcomes is preserved across different carbon-price pressures. \\
+Digitalization parameters $\eta_{\mathrm{ICT}}$ and $\kappa_{\mathrm{SG}}$ & Reduced-form scenario assumptions motivated by digitalization, smart-grid, ICT-energy, and probabilistic-forecasting literature \cite{Mahmood2024_DigitalTechnologies,Mansour2023_IoTDigitalTwin,Lange2020_DigitalizationEnergy,Hong2016_ProbabilisticForecasting,HongFan2016_PLF} & Used to separate the demand-efficiency channel from the uncertainty-compression channel; robustness of the interpretation is checked through LowCP one-way sensitivity analysis. \\
+Uncertainty samples & Latin hypercube samples constructed from the renewable-cost and demand-growth envelopes & Used to generate the 100 shared uncertainty realizations applied to each scenario combination, ensuring that cross-scenario differences are driven by scenario parameters rather than different random draws. \\
+Sample-wise MESSAGEix results and sensitivity outputs & Model-generated outputs from the repeated MESSAGEix solve loop and LowCP sensitivity solve loop & Used to compute mean, empirical p95, maximum, and standard-deviation metrics for the main results and Supplementary Table~S2. \\
+\end{longtable}
+\endgroup

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the associated manuscript."
+title: "AppliedEnergy-DRO-Project"
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Yuhang
+  - family-names: Meng
+    given-names: Xiaoliang
+  - family-names: Zhang
+    given-names: Yudan
+repository-code: "https://github.com/jiangyuhang0707-jpg/AppliedEnergy-DRO-Project"
+version: "1.0.0"
+date-released: "2026-06-10"
+license: MIT

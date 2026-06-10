@@ -1,0 +1,12 @@
+﻿scenario,carbon_path,eta_ICT,kappa_SG,group
+Baseline,LowCP,1.0,1.0,main
+Efficiency only,LowCP,0.92,1.0,main
+Uncertainty only,LowCP,1.0,0.6,main
+Full digitalization,LowCP,0.92,0.6,main
+Eta1.00_Kappa0.60,LowCP,1.0,0.6,eta_sensitivity
+Eta0.95_Kappa0.60,LowCP,0.95,0.6,eta_sensitivity
+Eta0.92_Kappa0.60,LowCP,0.92,0.6,eta_sensitivity
+Eta0.90_Kappa0.60,LowCP,0.9,0.6,eta_sensitivity
+Eta0.92_Kappa1.00,LowCP,0.92,1.0,kappa_sensitivity
+Eta0.92_Kappa0.80,LowCP,0.92,0.8,kappa_sensitivity
+Eta0.92_Kappa0.40,LowCP,0.92,0.4,kappa_sensitivity

@@ -1,0 +1,334 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{Huppmann2019_MESSAGEix}
+D.~Huppmann, M.~Gidden, O.~Fricko, P.~Kolp, C.~Orthofer, M.~Pimmer, N.~Kushin,
+  A.~Vinca, A.~Mastrucci, K.~Riahi, V.~Krey, The messageix integrated
+  assessment model and the ix modeling platform (ixmp): An open framework for
+  integrated and cross-cutting analysis of energy, climate, the environment,
+  and sustainable development, Environmental Modelling \& Software 112 (2019)
+  143--156.
+\newblock \href {https://doi.org/10.1016/j.envsoft.2018.11.012}
+  {\path{doi:10.1016/j.envsoft.2018.11.012}}.
+
+\bibitem{Bertsimas2004_PriceRobustness}
+D.~Bertsimas, M.~Sim, The price of robustness, Operations Research 52~(1)
+  (2004) 35--53.
+\newblock \href {https://doi.org/10.1287/opre.1030.0065}
+  {\path{doi:10.1287/opre.1030.0065}}.
+
+\bibitem{Bertsimas2011_RobustOptimizationSurvey}
+D.~Bertsimas, D.~B. Brown, C.~Caramanis, Theory and applications of robust
+  optimization, SIAM Review 53~(3) (2011) 464--501.
+\newblock \href {https://doi.org/10.1137/080734510}
+  {\path{doi:10.1137/080734510}}.
+
+\bibitem{MohajerinEsfahani2018_DRO}
+P.~Mohajerin~Esfahani, D.~Kuhn, Data-driven distributionally robust
+  optimization using the wasserstein metric: Performance guarantees and
+  tractable reformulations, Mathematical Programming 171~(1--2) (2018)
+  115--166.
+\newblock \href {https://doi.org/10.1007/s10107-017-1172-1}
+  {\path{doi:10.1007/s10107-017-1172-1}}.
+
+\bibitem{Zhu2019_WassersteinUC}
+R.~Zhu, H.~Wei, X.~Bai, Wasserstein metric based distributionally robust
+  approximate framework for unit commitment, IEEE Transactions on Power Systems
+  34~(4) (2019) 2991--3001.
+\newblock \href {https://doi.org/10.1109/TPWRS.2019.2898208}
+  {\path{doi:10.1109/TPWRS.2019.2898208}}.
+
+\bibitem{Zhu2024_DRO_Renewable}
+Y.~Zhu, J.~Liu, Y.~Hu, Y.~Xie, D.~Zeng, R.~Li, Distributionally robust
+  optimization model considering deep peak shaving and uncertainty of renewable
+  energy, Energy 288 (2024) 129935.
+\newblock \href {https://doi.org/10.1016/j.energy.2023.129935}
+  {\path{doi:10.1016/j.energy.2023.129935}}.
+
+\bibitem{Verastegui2019_AdaptiveRobustPlanning}
+F.~Ver{\'a}stegui, {\'A}.~Lorca, D.~E. Olivares, M.~Negrete-Pincetic,
+  P.~Gazmuri, An adaptive robust optimization model for power systems planning
+  with operational uncertainty, IEEE Transactions on Power Systems 34~(6)
+  (2019) 4606--4616.
+\newblock \href {https://doi.org/10.1109/TPWRS.2019.2917854}
+  {\path{doi:10.1109/TPWRS.2019.2917854}}.
+
+\bibitem{Wen2024_DRCC}
+Y.~Wen, Z.~Hu, X.~Chen, Z.~Bao, C.~Liu, Centralized distributionally robust
+  chance-constrained dispatch of integrated transmission-distribution systems,
+  IEEE Transactions on Power Systems 39~(2) (2024) 2947--2959.
+\newblock \href {https://doi.org/10.1109/TPWRS.2023.3318515}
+  {\path{doi:10.1109/TPWRS.2023.3318515}}.
+
+\bibitem{Mahmood2024_DigitalTechnologies}
+M.~Mahmood, P.~Chowdhury, R.~Yeassin, M.~Hasan, T.~Ahmad, N.-U.-R. Chowdhury,
+  Impacts of digitalization on smart grids, renewable energy, and demand
+  response: An updated review of current applications, Energy Conversion and
+  Management: X 24 (2024) 100790.
+\newblock \href {https://doi.org/10.1016/j.ecmx.2024.100790}
+  {\path{doi:10.1016/j.ecmx.2024.100790}}.
+
+\bibitem{Mansour2023_IoTDigitalTwin}
+M.~Numair, D.-E.~A. Mansour, R.~Ramadan, M.~M.~F. Darwish, M.~G. Hussien, A.~S.
+  Zalhaf, Q.~Huang, O.~Abdel-Rahim, Applications of iot and digital twin in
+  electrical power systems: A comprehensive survey, IET Generation,
+  Transmission \& Distribution 17 (2023) 4457--4479.
+\newblock \href {https://doi.org/10.1049/gtd2.12940}
+  {\path{doi:10.1049/gtd2.12940}}.
+
+\bibitem{Biswas2026_SmartGridReview}
+P.~Biswas, A.~Rashid, A.~A. Masum, M.~A. Al~Nasim, A.~S. M.~A. Ferdous, K.~D.
+  Gupta, A.~Biswas, An extensive and methodical review of smart grids for
+  sustainable energy management: Addressing challenges with ai, renewable
+  energy integration, and leading-edge technologies, IEEE Access 14 (2026)
+  44798--44815.
+\newblock \href {https://doi.org/10.1109/ACCESS.2025.3537651}
+  {\path{doi:10.1109/ACCESS.2025.3537651}}.
+
+\bibitem{Lange2020_DigitalizationEnergy}
+S.~Lange, J.~Pohl, T.~Santarius, Digitalization and energy consumption. does
+  ict reduce energy demand?, Ecological Economics 176 (2020) 106760.
+\newblock \href {https://doi.org/10.1016/j.ecolecon.2020.106760}
+  {\path{doi:10.1016/j.ecolecon.2020.106760}}.
+
+\bibitem{Shi2022_ICTEnergyConsumption}
+J.~Shi, C.~Li, H.~Li, et~al., Energy consumption in china's ict sectors: From
+  the embodied energy perspective, Renewable and Sustainable Energy Reviews 160
+  (2022) 112313.
+\newblock \href {https://doi.org/10.1016/j.rser.2022.112313}
+  {\path{doi:10.1016/j.rser.2022.112313}}.
+
+\bibitem{Liu2022_ChinaCarbonNeutrality}
+Z.~Liu, Z.~Deng, G.~He, H.~Wang, X.~Zhang, J.~Lin, Y.~Qi, X.~Liang, Challenges
+  and opportunities for carbon neutrality in china, Nature Reviews Earth \&
+  Environment 3 (2022) 141--155.
+\newblock \href {https://doi.org/10.1038/s43017-021-00244-x}
+  {\path{doi:10.1038/s43017-021-00244-x}}.
+
+\bibitem{Yang2024_ChinaTransitionPathways}
+F.~Yang, X.~Yang, X.~Li, China's diverse energy transition pathways toward
+  carbon neutrality by 2060, Sustainable Production and Consumption 47 (2024)
+  236--250.
+\newblock \href {https://doi.org/10.1016/j.spc.2024.04.007}
+  {\path{doi:10.1016/j.spc.2024.04.007}}.
+
+\bibitem{Fang2019_ProvincialCarbonPeak}
+K.~Fang, Y.~Tang, Q.~Zhang, J.~Song, Q.~Wen, H.~Sun, C.~Ji, A.~Xu, Will china
+  peak its energy-related carbon emissions by 2030? lessons from 30 chinese
+  provinces, Applied Energy 255 (2019) 113852.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2019.113852}
+  {\path{doi:10.1016/j.apenergy.2019.113852}}.
+
+\bibitem{Xia2024_ProvincialCarbonPeak}
+X.~Xia, B.~Liu, et~al., Analysis of carbon peak achievement at the provincial
+  level in china: Construction of ensemble prediction models and monte carlo
+  simulation, Sustainable Production and Consumption 50 (2024) 445--461.
+\newblock \href {https://doi.org/10.1016/j.spc.2024.08.015}
+  {\path{doi:10.1016/j.spc.2024.08.015}}.
+
+\bibitem{Pfenninger2014_EnergySystemModelling}
+S.~Pfenninger, A.~Hawkes, J.~Keirstead, Energy systems modeling for
+  twenty-first century energy challenges, Renewable and Sustainable Energy
+  Reviews 33 (2014) 74--86.
+\newblock \href {https://doi.org/10.1016/j.rser.2014.02.003}
+  {\path{doi:10.1016/j.rser.2014.02.003}}.
+
+\bibitem{Fodstad2022_NextFrontiersESOM}
+M.~Fodstad, P.~C. del Granado, L.~Hellemo, B.~R. Knudsen, P.~Pisciella,
+  A.~Silvast, C.~Bordin, T.~J. Schmidt, J.~Straus, Next frontiers in energy
+  system modelling: A review on challenges and the state of the art, Renewable
+  and Sustainable Energy Reviews 160 (2022) 112246.
+\newblock \href {https://doi.org/10.1016/j.rser.2022.112246}
+  {\path{doi:10.1016/j.rser.2022.112246}}.
+
+\bibitem{Chen2023_EarthsFuture_MESSAGEixChina}
+P.~Chen, S.~Zhang, J.~Meng, T.~Lei, B.~Li, D.~Coffman, Technological solutions
+  to china's carbon neutrality in the steel and cement sectors, Earth's Future
+  11 (2023) e2022EF003255.
+\newblock \href {https://doi.org/10.1029/2022EF003255}
+  {\path{doi:10.1029/2022EF003255}}.
+
+\bibitem{Shen2022_MESSAGEGLOBIOM}
+J.~Shen, W.~Cai, X.~Chen, X.~Chen, Z.~Zhao, Z.~Ma, F.~Yang, S.~Zhang, Synergies
+  of carbon neutrality, air pollution control, and health improvement: A case
+  study of china energy interconnection scenario, Global Energy Interconnection
+  5~(5) (2022) 531--542.
+\newblock \href {https://doi.org/10.1016/j.gloei.2022.10.007}
+  {\path{doi:10.1016/j.gloei.2022.10.007}}.
+
+\bibitem{Yu2018_CCUS_IAM}
+S.~Yu, J.~Horing, Q.~Liu, R.~Dahowski, C.~Davidson, J.~Edmonds, B.~Liu,
+  H.~McJeon, J.~McLeod, P.~Patel, L.~Clarke, Ccus in china's mitigation
+  strategy: Insights from integrated assessment modeling, International Journal
+  of Greenhouse Gas Control 84 (2019) 204--218.
+\newblock \href {https://doi.org/10.1016/j.ijggc.2019.03.004}
+  {\path{doi:10.1016/j.ijggc.2019.03.004}}.
+
+\bibitem{Shao2022_IntegratedModelling}
+T.~Shao, X.~Pan, et~al., China's industrial decarbonization in the context of
+  carbon neutrality: A sub-sectoral analysis based on integrated modelling,
+  Renewable and Sustainable Energy Reviews 170 (2022) 112992.
+\newblock \href {https://doi.org/10.1016/j.rser.2022.112992}
+  {\path{doi:10.1016/j.rser.2022.112992}}.
+
+\bibitem{Rotmans2001_IAUncertainty}
+J.~Rotmans, M.~B.~A. van Asselt, Uncertainty in integrated assessment
+  modelling: A labyrinthic path, Integrated Assessment 2~(2) (2001) 43--55.
+
+\bibitem{Yue2018_ESOMUncertainty}
+X.~Yue, S.~Pye, J.~DeCarolis, F.~G.~N. Li, F.~Rogan, B.~{\'O}~Gallach{\'o}ir, A
+  review of approaches to uncertainty assessment in energy system optimization
+  models, Energy Strategy Reviews 21 (2018) 204--217.
+\newblock \href {https://doi.org/10.1016/j.esr.2018.06.003}
+  {\path{doi:10.1016/j.esr.2018.06.003}}.
+
+\bibitem{Feng2025_DRO_SDDP}
+J.~Feng, Z.~Hu, X.~Duan, S.~Cai, et~al., A multi stage dro-sddp approach for
+  planning multi-type energy storage systems and flexible resources in
+  high-penetration renewable power systems, IEEE Transactions on Industry
+  Applications 61~(4) (2025) 5853--5867.
+\newblock \href {https://doi.org/10.1109/TIA.2025.3549390}
+  {\path{doi:10.1109/TIA.2025.3549390}}.
+
+\bibitem{Ali2022_DSM_RES}
+S.~Ali, A.~U. Rehman, Z.~Wadud, I.~Khan, S.~Murawwat, G.~Hafeez, F.~R.
+  Albogamy, S.~Khan, O.~Samuel, Demand response program for efficient
+  demand-side management in smart grid considering renewable energy sources,
+  IEEE Access 10 (2022) 53832--53853.
+\newblock \href {https://doi.org/10.1109/ACCESS.2022.3174586}
+  {\path{doi:10.1109/ACCESS.2022.3174586}}.
+
+\bibitem{Javaid2018_DSM_RES}
+N.~Javaid, G.~Hafeez, S.~Iqbal, N.~Alrajeh, M.~S. Alabed, M.~Guizani, Energy
+  efficient integration of renewable energy sources in the smart grid for
+  demand side management, IEEE Access 6 (2018) 77077--77096.
+\newblock \href {https://doi.org/10.1109/ACCESS.2018.2866461}
+  {\path{doi:10.1109/ACCESS.2018.2866461}}.
+
+\bibitem{Hong2016_ProbabilisticForecasting}
+T.~Hong, P.~Pinson, S.~Fan, H.~Zareipour, A.~Troccoli, R.~J. Hyndman,
+  Probabilistic energy forecasting: Global energy forecasting competition 2014
+  and beyond, International Journal of Forecasting 32~(3) (2016) 896--913.
+\newblock \href {https://doi.org/10.1016/j.ijforecast.2016.02.001}
+  {\path{doi:10.1016/j.ijforecast.2016.02.001}}.
+
+\bibitem{HongFan2016_PLF}
+T.~Hong, S.~Fan, Probabilistic electric load forecasting: A tutorial review,
+  International Journal of Forecasting 32~(3) (2016) 914--938.
+\newblock \href {https://doi.org/10.1016/j.ijforecast.2015.11.011}
+  {\path{doi:10.1016/j.ijforecast.2015.11.011}}.
+
+\bibitem{Grubler2018_LowEnergyDemand}
+A.~Grubler, C.~Wilson, N.~Bento, B.~Boza-Kiss, V.~Krey, D.~L. McCollum, N.~D.
+  Rao, K.~Riahi, J.~Rogelj, S.~De~Stercke, J.~Cullen, S.~Frank, O.~Fricko,
+  F.~Guo, M.~Gidden, P.~Havlik, D.~Huppmann, G.~Kiesewetter, P.~Rafaj,
+  W.~Schoepp, H.~Valin, A low energy demand scenario for meeting the 1.5
+  {\textdegree}c target and sustainable development goals without negative
+  emission technologies, Nature Energy 3 (2018) 515--527.
+\newblock \href {https://doi.org/10.1038/s41560-018-0172-6}
+  {\path{doi:10.1038/s41560-018-0172-6}}.
+
+\bibitem{Way2022_TechnologyForecasts}
+R.~Way, M.~C. Ives, P.~Mealy, J.~D. Farmer, Empirically grounded technology
+  forecasts and the energy transition, Joule 6~(9) (2022) 2057--2082.
+\newblock \href {https://doi.org/10.1016/j.joule.2022.08.009}
+  {\path{doi:10.1016/j.joule.2022.08.009}}.
+
+\bibitem{Sepulveda2018_FirmLowCarbon}
+N.~A. Sepulveda, J.~D. Jenkins, F.~J. de~Sisternes, R.~K. Lester, The role of
+  firm low-carbon electricity resources in deep decarbonization of power
+  generation, Joule 2~(11) (2018) 2403--2420.
+\newblock \href {https://doi.org/10.1016/j.joule.2018.08.006}
+  {\path{doi:10.1016/j.joule.2018.08.006}}.
+
+\bibitem{Pan2023_StrandedCoalAssets}
+X.~Pan, X.~Ma, Y.~Zhang, T.~Shao, T.~Peng, X.~Li, L.~Wang, et~al., Implications
+  of carbon neutrality for power sector investments and stranded coal assets in
+  china, Energy Economics 121 (2023) 106682.
+\newblock \href {https://doi.org/10.1016/j.eneco.2023.106682}
+  {\path{doi:10.1016/j.eneco.2023.106682}}.
+
+\bibitem{Karlsson2012_CarbonLockIn}
+R.~Karlsson, Carbon lock-in, rebound effects and china's coal-fired power
+  plants, Energy Policy 51 (2012) 939--945.
+\newblock \href {https://doi.org/10.1016/j.enpol.2012.09.058}
+  {\path{doi:10.1016/j.enpol.2012.09.058}}.
+
+\bibitem{Luderer2018_ResidualFossil}
+G.~Luderer, et~al., Residual fossil co2 emissions in 1.5--2 degrees c pathways,
+  Nature Climate Change 8 (2018) 626--633.
+\newblock \href {https://doi.org/10.1038/s41558-018-0198-6}
+  {\path{doi:10.1038/s41558-018-0198-6}}.
+
+\bibitem{Fan2019_CoalCCSLockIn}
+J.-L. Fan, M.~Xu, F.~Li, L.~Yang, X.~Zhang, Carbon capture and storage (ccs)
+  retrofit potential of coal-fired power plants in china: The technology
+  lock-in and cost optimization perspective, Applied Energy 229 (2018)
+  326--334.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2018.07.117}
+  {\path{doi:10.1016/j.apenergy.2018.07.117}}.
+
+\bibitem{Zhang2023_OutputBasedETS}
+H.~Zhang, D.~Zhang, X.~Zhang, The role of output-based emission trading system
+  in the decarbonization of china's power sector, Renewable and Sustainable
+  Energy Reviews 173 (2023) 113080.
+\newblock \href {https://doi.org/10.1016/j.rser.2022.113080}
+  {\path{doi:10.1016/j.rser.2022.113080}}.
+
+\bibitem{Lu2026_ChinaETSPower}
+Z.~Lu, B.~Ye, Z.~Yu, G.~He, S.~Shao, Emission trading scheme reshapes the
+  decarbonisation pathways of china's power sector, Applied Energy 412 (2026)
+  127726.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2026.127726}
+  {\path{doi:10.1016/j.apenergy.2026.127726}}.
+
+\bibitem{Morris2019_ChinaETS_CCS}
+J.~Morris, S.~Paltsev, A.~Y. Ku, Impacts of china's emissions trading schemes
+  on deployment of power generation with carbon capture and storage, Energy
+  Economics 81 (2019) 848--858.
+\newblock \href {https://doi.org/10.1016/j.eneco.2019.05.014}
+  {\path{doi:10.1016/j.eneco.2019.05.014}}.
+
+\bibitem{NEA_2024_power_statistics}
+{National Energy Administration of China}, National power industry statistics
+  for 2024,
+  \url{https://www.nea.gov.cn/20250121/097bfd7c1cd3498897639857d86d5dac/c.html},
+  in Chinese. Accessed 2026-05-19 (2025).
+
+\bibitem{CEC_2025_power_report}
+{China Electricity Council}, China electric power industry annual development
+  report 2025, \url{https://www.eptc.org.cn/news/1943354619161874432}, in
+  Chinese. Accessed 2026-05-19 (2025).
+
+\bibitem{IRENA_RPGC_2024}
+{International Renewable Energy Agency}, Renewable power generation costs in
+  2024,
+  \url{https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024},
+  accessed 2026-05-19 (2025).
+
+\bibitem{NREL_ATB_2024}
+{National Renewable Energy Laboratory}, 2024 electricity annual technology
+  baseline, \url{https://atb.nrel.gov/electricity/2024/data}, accessed
+  2026-05-19 (2024).
+
+\bibitem{Ding2019_WindFlexibilityChina}
+Y.~Ding, C.~Shao, J.~Yan, Y.~Song, C.~Zhang, C.~Guo, Economical flexibility
+  options for integrating fluctuating wind energy in power systems: The case of
+  china, Applied Energy 228 (2018) 426--436.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2018.06.066}
+  {\path{doi:10.1016/j.apenergy.2018.06.066}}.
+
+\bibitem{NBS_China_Energy_Statistical_Yearbook_2024}
+{National Bureau of Statistics of China}, China Energy Statistical Yearbook
+  2024, China Statistics Press, 2024, in Chinese.
+
+\bibitem{IEA_Electricity_2025}
+{International Energy Agency}, Electricity 2025: Analysis and forecast to 2027,
+  \url{https://www.iea.org/reports/electricity-2025}, accessed 2026-05-19
+  (2025).
+
+\end{thebibliography}

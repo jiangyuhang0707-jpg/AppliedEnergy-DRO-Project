@@ -1,0 +1,7 @@
+﻿technology,observed_capacity_gw,model_start_capacity_gw,source
+Coal,1190.0,1190.0,CEC Annual Development Report 2025 / EPTC article; end-2024 coal power capacity 1.19 billion kW. Model start from par_bound_total_capacity_lo.csv.
+Gas,140.0,140.0,CEC Annual Development Report 2025 / EPTC article; end-2024 gas power capacity 0.14 billion kW. Model start from par_bound_total_capacity_lo.csv.
+Hydro,436.0,436.0,"CEC Annual Development Report 2025 / EPTC article; end-2024 hydropower capacity 0.436 billion kW, including pumped storage. Model start from par_bound_total_capacity_lo.csv."
+Nuclear,60.83,60.83,CEC Annual Development Report 2025 / EPTC article; end-2024 nuclear capacity 60.83 GW. Model start from par_bound_total_capacity_lo.csv.
+Wind,480.0,480.0,"CEC Annual Development Report 2025 / EPTC article; active model technology is wind_onshore, so this row uses end-2024 onshore wind capacity 0.48 billion kW. Total wind in historical validation is 520.68 GW."
+Solar,870.0,870.0,"CEC Annual Development Report 2025 / EPTC article; active model technology is solar_pv, so this row uses end-2024 PV capacity 0.87 billion kW. Total solar in historical validation is 886.66 GW."

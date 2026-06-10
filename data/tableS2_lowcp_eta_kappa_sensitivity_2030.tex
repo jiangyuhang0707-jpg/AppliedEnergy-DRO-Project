@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\caption{One-way sensitivity of robust system-cost metrics under LowCP in 2030.}
+\label{tab:S2_lowcp_sensitivity}
+\small
+\begin{tabular}{rrrrrrr}
+\hline
+$\eta_{\mathrm{ICT}}$ & $\kappa_{\mathrm{SG}}$ & Samples & Mean cost ($10^6$) & p95 cost ($10^6$) & Max cost ($10^6$) & Cost std. \\
+\hline
+\multicolumn{7}{l}{Panel A: demand-efficiency sensitivity, $\kappa_{\mathrm{SG}}=0.60$} \\
+\hline
+1.00 & 0.60 & 100 & 1.658 & 1.677 & 1.693 & 12787.7 \\
+0.95 & 0.60 & 100 & 1.606 & 1.624 & 1.639 & 12151.9 \\
+0.92 & 0.60 & 100 & 1.574 & 1.592 & 1.606 & 11770.4 \\
+0.90 & 0.60 & 100 & 1.553 & 1.571 & 1.585 & 11516.1 \\
+\hline
+\multicolumn{7}{l}{Panel B: uncertainty-compression sensitivity, $\eta_{\mathrm{ICT}}=0.92$} \\
+\hline
+0.92 & 1.00 & 100 & 1.595 & 1.624 & 1.648 & 19584.1 \\
+0.92 & 0.80 & 100 & 1.584 & 1.608 & 1.627 & 15680.6 \\
+0.92 & 0.60 & 100 & 1.574 & 1.592 & 1.606 & 11770.4 \\
+0.92 & 0.40 & 100 & 1.564 & 1.576 & 1.586 & 7853.6 \\
+\hline
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+Note: Cost values are internally consistent model indicators. Panel A varies the demand-efficiency parameter while holding the uncertainty-compression parameter fixed. Panel B varies the uncertainty-compression parameter while holding the demand-efficiency parameter fixed.
+\end{flushleft}
+\end{table}

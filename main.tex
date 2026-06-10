@@ -1,0 +1,186 @@
+%%
+%% Applied Energy manuscript prepared with the Elsevier CAS single-column template.
+%% Based on the user-provided cas-sc-template.tex.
+%%
+
+\documentclass[a4paper,fleqn]{cas-sc}
+
+% If the frontmatter runs over more than one page, use:
+% \documentclass[a4paper,fleqn,longmktitle]{cas-sc}
+
+% ============================================================
+% Citation style
+% User requirement: numbered citations, e.g., [1], [2--4].
+% ============================================================
+\usepackage[numbers,sort&compress]{natbib}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{threeparttable}
+\usepackage{adjustbox}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{flafter}
+\usepackage{xspace}
+\usepackage{needspace}
+
+\graphicspath{{figures/}}
+
+% ============================================================
+% Float and table settings
+% Designed to stay close to Elsevier/CAS defaults while reducing
+% unnecessary separation between text, figures, and tables.
+% ============================================================
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{4pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{5pt}
+
+
+% Inline figure macro for review readability. It preserves numbering and labels
+% while avoiding large float-only gaps in the CAS single-column draft.
+\newcommand{\inlinefigure}[4][0.72\textwidth]{%
+  \begingroup
+  \begin{center}
+  \refstepcounter{figure}\label{#4}
+  \includegraphics[width=#1]{#2}\\[-1mm]
+  \begin{minipage}{0.92\textwidth}
+  \footnotesize\textbf{Figure~\thefigure:} #3
+  \end{minipage}
+  \end{center}
+  \endgroup
+}
+
+\makeatletter
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\makeatother
+
+%%% Author macros from the CAS template
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+%%%
+
+\begin{document}
+\let\WriteBookmarks\relax
+% CAS frontmatter compatibility settings
+\def\textpagefraction{.001}
+
+% Short title
+\shorttitle{Robust cost-risk assessment of China's power-system transition under digitalization}
+
+% Short author
+\shortauthors{Jiang et al.}
+
+% Main title of the paper
+\title[mode=title]{Robust Cost-Risk Assessment of China's Power-System Transition under Digitalization: A Sample-Wise Integrated Assessment Modelling Approach}
+
+% Authors and affiliations
+\author[1]{Jiang Yuhang}[orcid=0009-0000-9602-571X]
+\author[2]{Meng Xiaoliang}
+\cormark[1]
+\ead{xmeng@whu.edu.cn}
+\author[2]{Zhang Yudan}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[1]{organization={Hongyi Honor College, Wuhan University},
+            city={Wuhan},
+            postcode={430072},
+            country={China}}
+
+\affiliation[2]{organization={School of Remote Sensing and Information Engineering, Wuhan University},
+            city={Wuhan},
+            postcode={430072},
+            country={China}}
+
+% Abstract
+\begin{abstract}
+Power-system transition planning increasingly needs to account for uncertainty in renewable costs, electricity demand, and carbon-pricing conditions. We develop a sample-wise integrated assessment modelling approach, implemented with MESSAGEix and guided by distributionally robust thinking, to assess the cost-risk profile of China's power-sector transition during 2025--2030. Digitalization is represented through two reduced-form channels: a demand-efficiency parameter, $\eta_{\mathrm{ICT}}$, and an uncertainty-compression parameter, $\kappa_{\mathrm{SG}}$. Four digitalization cases are combined with three carbon-price pathways and 100 uncertainty realizations per case, producing 1200 sample-wise optimization runs.
+
+Digitalization changes transition cost risk more clearly than near-term emissions in the calibrated model. Under the low carbon-price pathway in 2030, Full digitalization reduces the mean system-cost indicator by 6.29\%, the p95 cost by 7.00\%, the maximum cost by 7.57\%, and the cost standard deviation by 44.68\% relative to Baseline. The two digitalization channels play different roles: $\eta_{\mathrm{ICT}}$ mainly lowers the expected cost level, whereas $\kappa_{\mathrm{SG}}$ mainly compresses upper-tail cost dispersion. A one-way sensitivity check supports this channel separation. Carbon dioxide outcomes remain stable because coal and gas generation persist across uncertainty realizations and wind generation absorbs most demand and renewable-cost adjustments. Digitalization can substantially reduce transition-cost exposure under uncertainty, but emission reductions require structural mechanisms that directly displace fossil generation. Risk-aware power-system planning should evaluate cost robustness and emission response as related but distinct dimensions.
+\end{abstract}
+
+% Research highlights
+\begin{highlights}
+\item A sample-wise integrated assessment approach is developed for power-system risk analysis.
+\item 1200 integrated assessment model solves evaluate demand and renewable-cost uncertainty.
+\item Digitalization lowers mean, p95, maximum, and dispersion indicators of system cost.
+\item Sensitivity checks distinguish demand-efficiency and uncertainty-compression channels.
+\item Fossil-baseload persistence separates cost robustness from carbon dioxide response.
+\end{highlights}
+
+% Keywords
+\begin{keywords}
+Integrated assessment modelling \sep Distributionally robust optimization \sep Power-system transition \sep Digitalization \sep Uncertainty \sep Cost-risk assessment \sep China
+\end{keywords}
+
+\maketitle
+
+% Main text
+\input{sections/01_introduction.tex}
+\FloatBarrier
+\input{sections/02_literature_review.tex}
+\FloatBarrier
+\input{sections/03_model_data.tex}
+\FloatBarrier
+\input{sections/04_results.tex}
+\FloatBarrier
+\input{sections/05_discussion.tex}
+\FloatBarrier
+\input{sections/06_conclusions.tex}
+\FloatBarrier
+
+% Declarations
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The data used in this study are derived from publicly available sources and are summarized by source and modelling role in Appendix Table~\ref{tab:data_sources_use}. Renewable-technology cost and performance assumptions are based on IRENA renewable power generation cost data and the NREL Annual Technology Baseline. Historical power-sector data are derived from the China Energy Statistical Yearbook, the National Energy Administration of China, and the China Electricity Council. Carbon-price pathway assumptions are constructed as stylized policy-intensity scenarios based on publicly available information on China's national carbon market. The processed model-output tables, scenario definitions, uncertainty samples, calibration check, sensitivity outputs, manuscript tables, and figure-generation scripts are available in the public replication repository: \url{https://github.com/jiangyuhang0707-jpg/AppliedEnergy-DRO-Project}.
+
+\section*{Code availability}
+The computational workflow is implemented in Python using MESSAGEix and ixmp. The repository provides scripts for preparing uncertainty samples and sensitivity designs, executing the sample-wise MESSAGEix solve loops when the MESSAGEix input database is available, and reproducing the manuscript figures and tables from the processed sample-wise outputs. The code used to generate the reported figures and tables is available in the public replication repository: \url{https://github.com/jiangyuhang0707-jpg/AppliedEnergy-DRO-Project}. The workflow depends on publicly available Python packages, including MESSAGEix, ixmp, pandas, NumPy, openpyxl, and Matplotlib.
+
+\section*{Acknowledgements}
+The authors thank the developers of MESSAGEix and ixmp for providing an open modelling framework for energy-system analysis. The authors also acknowledge the public data providers used in this study, including IRENA, NREL, the National Energy Administration of China, the China Electricity Council, the National Bureau of Statistics of China, and the International Energy Agency. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{CRediT authorship contribution statement}
+Jiang Yuhang: Conceptualization, Methodology, Software, Data curation, Formal analysis, Visualization, Writing -- original draft. Meng Xiaoliang: Supervision, Conceptualization, Methodology, Writing -- review \& editing, Project administration. Zhang Yudan: Data curation, Validation, Writing -- review \& editing.
+
+% Appendix-style data source summary placed at the end of the manuscript
+\clearpage
+\section*{Appendix A. Data source summary}
+\addcontentsline{toc}{section}{Appendix A. Data source summary}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\makeatletter
+\@ifundefined{theHtable}{}{\renewcommand{\theHtable}{A\arabic{table}}}
+\makeatother
+The table below summarizes the main data items used in the study, their primary sources, and their specific roles in model construction, scenario design, uncertainty sampling, calibration, and result interpretation. It is placed at the end of the manuscript to keep the model-description section concise while preserving source transparency.
+
+\input{tables/tableA1_data_sources_and_use.tex}
+
+% References
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

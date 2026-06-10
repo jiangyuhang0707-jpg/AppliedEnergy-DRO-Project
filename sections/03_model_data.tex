@@ -1,0 +1,164 @@
+% ============================================================
+\section{Model and data}
+\label{sec:model_data}
+% ============================================================
+
+
+\subsection{Research frame and modelling logic}
+
+The model is used here as part of a broader assessment logic rather than as an isolated computational exercise. The research question is whether digitalization changes the risk profile of China's near-term power-system transition under renewable-cost and demand-growth uncertainty. The assessment is organized around three linked questions:
+\begin{itemize}
+    \item \textit{Risk propagation:} how do renewable-cost and demand-growth uncertainty affect system-cost outcomes in a calibrated national power-sector model?
+    \item \textit{Digitalization channels:} how do demand efficiency and uncertainty compression separately change mean, p95, maximum, and dispersion indicators of system cost?
+    \item \textit{Emission response:} do lower cost-risk indicators also imply lower near-term carbon dioxide outcomes, or does fossil-baseload persistence separate cost robustness from emission response?
+\end{itemize}
+
+The research frame follows an input--assessment--interpretation sequence. The input layer combines public data, calibration constraints, carbon-price pathways, digitalization parameters, and a shared set of uncertainty samples. The assessment layer solves the integrated assessment model repeatedly for each scenario-sample pair, rather than evaluating only one deterministic pathway. The interpretation layer then compares the empirical outcome distributions using robust cost-risk metrics, generation-mix responses, carbon dioxide persistence, and supplementary calibration and sensitivity checks. Figure~\ref{fig:messageix_dro_workflow} summarizes this sequence and serves as the organizing frame for the rest of the methods section.
+
+\inlinefigure[0.98\textwidth]
+{messageix_dro_workflow_refined.pdf}
+{Research frame of the sample-wise integrated assessment modelling approach for robust power-system cost-risk assessment. Public data, calibration constraints, scenario assumptions, and uncertainty samples are converted into scenario-sample model runs, and the resulting outcome distributions are summarized using robust cost-risk metrics and supplementary checks.}
+{fig:messageix_dro_workflow}
+
+In this study, the term ``distributionally robust optimization'' is used as an operational modelling logic rather than as a claim of a closed-form conic, semidefinite, or minimax reformulation. The uncertainty layer is distributionally robust in the practical sense that it evaluates scenario performance over a finite empirical uncertainty set and focuses on upper-tail risk metrics. The implementation is deliberately sample-wise because this preserves the MESSAGEix model structure, keeps input changes auditable, and makes the workflow reproducible with standard integrated assessment modelling tools.
+
+For each scenario and uncertainty realization, the workflow reads the central MESSAGEix input data, applies the scenario-specific digitalization parameters, updates renewable-cost and demand-growth assumptions, solves the optimization problem, and stores the resulting system-cost, generation, clean-share, and carbon dioxide indicators. The final experiment includes four digitalization cases and three carbon-price pathways, producing 12 scenario combinations. With 100 uncertainty samples per scenario, the workflow produces 1200 sample-wise optimization runs. The following subsections unpack this frame step by step: the integrated assessment model core, scenario design, uncertainty representation, robust metrics, and data calibration.
+
+\subsection{MESSAGEix-based power-sector model}
+
+The base model is a simplified national power-sector representation for China from 2025 to 2030. The final sample-wise solve loop includes six active generation technologies:
+\begin{equation}
+G =
+\{\mathrm{coal}, \mathrm{gas}, \mathrm{hydro}, \mathrm{nuclear}, \mathrm{solar}, \mathrm{wind}\}.
+\end{equation}
+Coal and gas are treated as fossil generation technologies with CO$_2$ emission factors. Hydropower, nuclear power, solar PV, and onshore wind are treated as clean generation technologies. Offshore wind is aggregated into the national wind category. Storage technologies are not activated in the final sample-wise solve loop because a valid storage representation requires charging, discharging, state-of-charge, round-trip efficiency, and energy-balance constraints. They are left for future model extensions.
+
+For a given scenario and uncertainty realization, the MESSAGEix model minimizes a system-cost indicator subject to electricity-demand balance, technology capacity, activity, and emissions-accounting constraints. In compact form, the deterministic problem can be written as
+\begin{equation}
+\min_{x_{g,t},K_{g,t}}
+C(x,K;\theta)
+=
+\sum_{t \in T}\sum_{g \in G}
+\left[
+c^{\mathrm{var}}_{g,t}x_{g,t}
++
+c^{\mathrm{fix}}_{g,t}K_{g,t}
++
+c^{\mathrm{inv}}_{g,t}I_{g,t}
+\right],
+\label{eq:det_cost}
+\end{equation}
+where $x_{g,t}$ is generation activity, $K_{g,t}$ is available capacity, $I_{g,t}$ is new capacity investment, and $\theta$ denotes scenario-specific and sample-specific assumptions. Equation~\eqref{eq:det_cost} is a compact representation of the cost-minimization logic; the full model is implemented through standard MESSAGEix parameters.
+
+Electricity demand must be satisfied in each model year:
+\begin{equation}
+\sum_{g \in G}x_{g,t} \geq D_t,
+\quad \forall t \in T.
+\label{eq:demand_balance}
+\end{equation}
+Technology activity is constrained by available capacity and capacity factors:
+\begin{equation}
+x_{g,t} \leq \phi_{g,t}K_{g,t},
+\quad \forall g \in G,\; t \in T,
+\label{eq:capacity_activity}
+\end{equation}
+where $\phi_{g,t}$ is the capacity-factor parameter. CO$_2$ emissions are computed from fossil-generation activity:
+\begin{equation}
+E_t
+=
+\sum_{g \in G^{\mathrm{fossil}}}
+\epsilon_g x_{g,t},
+\quad \forall t \in T,
+\label{eq:emission_accounting}
+\end{equation}
+where $G^{\mathrm{fossil}}$ includes coal and gas technologies, and $\epsilon_g$ is the technology-specific emission factor.
+
+Throughout the results, the system-cost variable is reported as an internally consistent model indicator rather than as an official monetary accounting value. The indicator is used for relative scenario comparison and robust-risk assessment across identical model boundaries. CO$_2$ indicators are interpreted in the same calibrated model-accounting sense. This convention avoids over-interpreting simplified national model outputs as official cost or emissions inventories while preserving the validity of cross-scenario comparisons.
+
+\subsection{Scenario design}
+
+The scenario design combines four digitalization cases with three carbon-price pathways. The digitalization cases isolate the demand-efficiency channel, the uncertainty-compression channel, and their combined effect. Table~\ref{tab:scenario_design} reports the four digitalization cases and clarifies how the two digitalization parameters enter the model. The selected values are stylized scenario assumptions rather than calibrated empirical effect sizes. They are used to create transparent contrasts among no digitalization, demand efficiency, uncertainty compression, and their combined effect. The design is intentionally parsimonious: it separates the expected-demand effect from the uncertainty-management effect before evaluating their joint contribution. This structure also keeps the 12 scenario combinations transparent and makes the sample-wise cost-risk comparison reproducible.
+
+\Needspace{15\baselineskip}
+\input{tables/table1_scenario_design.tex}
+
+The three carbon-price pathways are LowCP, MediumCP, and HighCP. They are stylized policy-intensity scenarios rather than forecasts of allowance prices. Carbon prices enter as fossil-generation cost adders:
+\begin{equation}
+\tilde{c}^{\mathrm{var}}_{g,t}
+=
+c^{\mathrm{var}}_{g,t}
++
+p^{\mathrm{CO2}}_t\epsilon_g,
+\quad g \in G^{\mathrm{fossil}},
+\label{eq:carbon_adder}
+\end{equation}
+where $p^{\mathrm{CO2}}_t$ is the carbon price. This representation tests robust-cost sensitivity under different fossil-cost pressures.
+
+The demand-efficiency parameter scales effective electricity demand:
+\begin{equation}
+D^s_t = \eta^s_{\mathrm{ICT}}D^0_t,
+\label{eq:eta_demand}
+\end{equation}
+where $D^0_t$ is the baseline demand pathway. The uncertainty-compression parameter scales the magnitude of uncertainty shocks:
+\begin{equation}
+\Delta z^s_i = \kappa^s_{\mathrm{SG}}\Delta z_i,
+\label{eq:kappa_uncertainty}
+\end{equation}
+where $\Delta z_i$ is the raw uncertainty shock for sample $i$. In the final scenario design, the demand-efficiency cases use $\eta_{\mathrm{ICT}}=0.92$, while the uncertainty-compression cases use $\kappa_{\mathrm{SG}}=0.60$. These values should be interpreted as scenario contrasts rather than causal estimates. To check whether the main interpretation depends on these point values, an additional LowCP one-way sensitivity experiment varies $\eta_{\mathrm{ICT}}$ over $\{1.00,0.95,0.92,0.90\}$ with $\kappa_{\mathrm{SG}}=0.60$ and varies $\kappa_{\mathrm{SG}}$ over $\{1.00,0.80,0.60,0.40\}$ with $\eta_{\mathrm{ICT}}=0.92$. The detailed sensitivity metrics are reported in Supplementary Table~S2.
+
+\subsection{Uncertainty representation and robust metrics}
+
+The uncertainty samples are constructed from public scenario envelopes rather than from a single official probability distribution. Renewable-cost uncertainty is anchored to the NREL ATB 2024 technology-advancement scenarios. For wind and solar technologies, the Moderate ATB trajectory is used as the central pathway, while the Advanced and Conservative trajectories define lower-cost and higher-cost envelopes, respectively. IRENA renewable power generation cost data are used as an external consistency check for recent renewable-cost trends. Demand-growth uncertainty is constructed from recent official Chinese electricity-demand statistics and short-term demand outlooks. In particular, the 2024 NEA electricity-consumption growth rate, the CEC 2025 power-demand outlook, and IEA near-term electricity-demand expectations are used to define a plausible range around the central demand pathway.
+
+The raw uncertainty samples are generated using Latin hypercube sampling with bounded triangular distributions. For each envelope, the central value is used as the distribution mode, while the lower and upper values define the support. This design preserves bounded scenario uncertainty while improving sample coverage relative to purely random Monte Carlo draws. For each scenario, the same raw set of 100 uncertainty samples is used. This ensures that differences across digitalization cases are driven by $\eta_{\mathrm{ICT}}$ and $\kappa_{\mathrm{SG}}$, not by different random draws. Renewable-cost shocks are applied to solar and wind cost parameters, while demand-growth shocks are applied to the electricity-demand pathway. The uncertainty-compression parameter $\kappa_{\mathrm{SG}}$ scales the magnitude of both renewable-cost and demand-growth shocks. The empirical p95 metric is then computed directly from the 100 sample-wise MESSAGEix outputs for each scenario.
+\begin{equation}
+c^{s,i}_{g,t}
+=
+c^0_{g,t}\left(1+\kappa^s_{\mathrm{SG}}\Delta c^i_{g,t}\right),
+\quad g \in G^{\mathrm{ren}},
+\label{eq:cost_shock}
+\end{equation}
+where $c^0_{g,t}$ is the central cost assumption and $\Delta c^i_{g,t}$ is the raw cost shock. Demand is perturbed as
+\begin{equation}
+D^{s,i}_t
+=
+\eta^s_{\mathrm{ICT}}D^0_t
+\left(1+\kappa^s_{\mathrm{SG}}\Delta d^i_t\right),
+\label{eq:demand_shock}
+\end{equation}
+where $\Delta d^i_t$ is the raw demand-growth shock.
+
+For each scenario $s$, the sample-wise solve loop produces a distribution of outcomes:
+\begin{equation}
+\{Y^{s,1}_t,Y^{s,2}_t,\ldots,Y^{s,N}_t\},
+\end{equation}
+where $Y$ can represent system cost, CO$_2$, generation, or clean-power share. The analysis focuses on four robust metrics: mean, p95, maximum, and standard deviation. The sample mean is
+\begin{equation}
+\mu^s_{Y,t}
+=
+\frac{1}{N}\sum_{i=1}^{N}Y^{s,i}_t.
+\end{equation}
+The empirical p95 value is
+\begin{equation}
+Q^s_{0.95}(Y_t)
+=
+\inf
+\left\{
+y:
+\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}(Y^{s,i}_t\leq y)
+\geq 0.95
+\right\}.
+\end{equation}
+The maximum and standard deviation are calculated using the usual sample definitions. Lower mean, p95, maximum, and standard deviation values indicate improved robust performance for system-cost outcomes.
+
+\subsection{Data sources and calibration}
+
+The model input database is constructed from public and reproducible sources. Historical generation and energy-balance data are obtained from the China Energy Statistical Yearbook. The 2024 power-sector structure is updated using official and industry sources, including the National Energy Administration (NEA) 2024 power-industry statistics and the China Electricity Council (CEC) annual power-industry report \cite{NEA_2024_power_statistics,CEC_2025_power_report}. Renewable-technology cost assumptions are anchored to IRENA's renewable power generation cost data, while conventional generation and storage-related cost-performance assumptions are cross-checked using NREL's Annual Technology Baseline \cite{IRENA_RPGC_2024,NREL_ATB_2024}.
+
+To avoid mixing observations with assumptions, the inputs are classified by source type and modelling role. Observed or officially reported data include historical generation, installed capacity, electricity consumption, and 2024 power-sector statistics. Technology cost and performance assumptions are taken from benchmark databases. Scenario assumptions include demand-growth pathways, carbon-price pathways, and digitalization parameters. Only the observed-data layer is treated as empirical evidence; the technology and scenario layers are modelling inputs for scenario analysis.
+
+For transparency and reproducibility, the main data items, their primary sources, and their specific modelling roles are summarized in Appendix Table~\ref{tab:data_sources_use}. Moving the detailed source-use mapping to the end of the manuscript keeps this section focused on the modelling workflow while preserving a complete audit trail for the data inputs and model-generated outputs.
+
+Existing-capacity lower bounds anchor the model to the observed 2024 generation-capacity structure. Clean-generation activity lower bounds are imposed for hydropower, nuclear power, solar PV, and wind to avoid unrealistically flat clean-generation outcomes in the simplified national model. These bounds are calibration constraints rather than endogenous policy targets. They ensure that the near-term model remains consistent with observed and expected clean-generation expansion during 2025--2030. A supplementary calibration check compares observed 2024 installed capacity with the active MESSAGEix start-capacity lower bounds for coal, gas, hydro, nuclear, wind, and solar (Supplementary Table~S1).
+
+Several data limitations should be acknowledged. The model is a simplified national representation and does not include provincial transmission constraints, hourly dispatch, regional renewable-resource heterogeneity, or detailed reserve requirements. International technology databases are used to support some technology assumptions where fully comparable China-specific public data are incomplete. Digitalization parameters are stylized scenario parameters rather than econometrically estimated causal coefficients. These limitations affect interpretation, but they do not undermine the methodological objective of demonstrating a sample-wise robust-risk extension around MESSAGEix.
